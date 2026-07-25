@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace 'com.blueplanet.app'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.blueplanet.app"

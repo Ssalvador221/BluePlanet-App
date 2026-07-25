@@ -12,7 +12,7 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/Theme.BluePlanet"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar"
         tools:targetApi="33">
 
         <meta-data
