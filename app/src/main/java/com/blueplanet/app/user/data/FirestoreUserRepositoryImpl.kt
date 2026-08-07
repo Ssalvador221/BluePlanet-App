@@ -28,8 +28,9 @@ class FirestoreUserRepositoryImpl @Inject constructor(
                 trySend(
                     User(
                         uid = uid,
-                        name = snapshot.getString("name").orEmpty(),
-                        photoUrl = snapshot.getString("photoUrl"),
+                        fullName = snapshot.getString("fullName"),
+                        userName = snapshot.getString("userName"),
+                        photoUrl = snapshot.getString("photo").orEmpty()
                     ),
                 )
             }
@@ -37,9 +38,10 @@ class FirestoreUserRepositoryImpl @Inject constructor(
         awaitClose { registration.remove() }
     }
 
-    override suspend fun createProfile(uid: String, name: String): Result<Unit> = try {
+    override suspend fun createProfile(uid: String, fullName: String, userName: String): Result<Unit> = try {
         val data = mapOf(
-            "name" to name,
+            "fullName" to fullName,
+            "userName" to userName,
             "photoUrl" to null,
             "createdAt" to FieldValue.serverTimestamp(),
         )
@@ -49,8 +51,8 @@ class FirestoreUserRepositoryImpl @Inject constructor(
         Result.Failure(e)
     }
 
-    override suspend fun updateProfile(uid: String, name: String, photoUrl: String?): Result<Unit> = try {
-        val data = mapOf("name" to name, "photoUrl" to photoUrl)
+    override suspend fun updateProfile(uid: String, fullName: String, userName: String, photoUrl: String?): Result<Unit> = try {
+        val data = mapOf("fullName" to fullName, "userName" to userName, "photoUrl" to photoUrl)
         usersCollection().document(uid).set(data, SetOptions.merge()).await()
         Result.Success(Unit)
     } catch (e: Exception) {

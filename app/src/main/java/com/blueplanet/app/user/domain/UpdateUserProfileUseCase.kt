@@ -6,10 +6,10 @@ import javax.inject.Inject
 class UpdateUserProfileUseCase @Inject constructor(
     private val userRepository: UserRepository,
 ) {
-    suspend operator fun invoke(uid: String, name: String, photoUrl: String?): Result<Unit> {
-        if (name.isBlank()) {
+    suspend operator fun invoke(uid: String, fullName: String, userName: String, photoUrl: String?): Result<Unit> {
+        if (fullName.isBlank()) {
             return Result.Failure(IllegalArgumentException("Nome não pode ser vazio!"))
         }
-        return userRepository.updateProfile(uid, name, photoUrl)
+        return userRepository.updateProfile(uid, fullName, userName, photoUrl)
     }
 }

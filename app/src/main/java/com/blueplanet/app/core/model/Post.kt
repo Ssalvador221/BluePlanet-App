@@ -8,4 +8,9 @@ data class Post(
     val authorUid: String,
     val authorName: String,
     val createdAtMillis: Long,
-)
+    val deletedAtMillis: Long,
+    val updatedAtMillis: Long
+    )
+
+
+// data class PostsInsights() Adicionar futuramente insights tipo: like, cometarios, replies //
