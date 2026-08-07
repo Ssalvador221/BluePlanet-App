@@ -58,4 +58,15 @@ class RegisterUseCaseTest {
         assertTrue(result is Result.Failure)
         assertTrue(userRepository.createdUid == null)
     }
+
+    @Test
+    fun `blank userName fails before touching either repository`() = runTest {
+        val userRepository = FakeUserRepository()
+        val useCase = RegisterUseCase(RegisterFakeAuthRepository(), userRepository)
+
+        val result = useCase(fullName = "João", userName = "", email = "joao@x.com", password = "123456")
+
+        assertTrue(result is Result.Failure)
+        assertTrue(userRepository.createdUid == null)
+    }
 }

@@ -27,7 +27,7 @@ class LoginScreenTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun `submitting with empty fields shows the validation message`() {
+    fun submittingWithEmptyFieldsShowsValidationMessage() {
         composeTestRule.setContent {
             LoginScreen(
                 onLoginSuccess = {},

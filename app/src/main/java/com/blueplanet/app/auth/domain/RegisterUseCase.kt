@@ -9,7 +9,7 @@ class RegisterUseCase @Inject constructor(
     private val userRepository: UserRepository,
 ) {
     suspend operator fun invoke(fullName: String, userName: String, email: String, password: String): Result<Unit> {
-        if (fullName.isBlank() || email.isBlank() || password.isBlank()) {
+        if (fullName.isBlank() || userName.isBlank() || email.isBlank() || password.isBlank()) {
             return Result.Failure(IllegalArgumentException("Preencha todos os campos solicitados!"))
         }
         return when (val registerResult = authRepository.register(email, password)) {

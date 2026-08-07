@@ -47,7 +47,11 @@ fun BluePlanetNavHost(navController: NavHostController) {
             )
         }
         composable(Routes.REGISTER) {
-            RegisterScreen(onRegisterSuccess = { navController.popBackStack() })
+            RegisterScreen(
+                onRegisterSuccess = {
+                    navController.navigate(Routes.HOME) { popUpTo(Routes.LOGIN) { inclusive = true } }
+                },
+            )
         }
         composable(Routes.HOME) {
             PlaceholderHomeScreen(
