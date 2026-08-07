@@ -19,17 +19,17 @@ private class RegisterFakeAuthRepository : AuthRepository {
 
 private class FakeUserRepository : UserRepository {
     var createdUid: String? = null
-    var createdName: String? = null
+    var createdFullName: String? = null
 
-    override fun observeUser(uid: String): Flow<User> = flowOf(User(uid, "", null))
+    override fun observeUser(uid: String): Flow<User> = flowOf(User(uid, "", "", null))
 
-    override suspend fun createProfile(uid: String, name: String): Result<Unit> {
+    override suspend fun createProfile(uid: String, fullName: String, userName: String): Result<Unit> {
         createdUid = uid
-        createdName = name
+        createdFullName = fullName
         return Result.Success(Unit)
     }
 
-    override suspend fun updateProfile(uid: String, name: String, photoUrl: String?): Result<Unit> =
+    override suspend fun updateProfile(uid: String, fullName: String, userName: String, photoUrl: String?): Result<Unit> =
         Result.Success(Unit)
 }
 
@@ -41,11 +41,11 @@ class RegisterUseCaseTest {
         val userRepository = FakeUserRepository()
         val useCase = RegisterUseCase(authRepository, userRepository)
 
-        val result = useCase(name = "João", email = "joao@x.com", password = "123456")
+        val result = useCase(fullName = "João", userName = "joao_silva", email = "joao@x.com", password = "123456")
 
         assertTrue(result is Result.Success)
         assertTrue(userRepository.createdUid == "new-uid")
-        assertTrue(userRepository.createdName == "João")
+        assertTrue(userRepository.createdFullName == "João")
     }
 
     @Test
@@ -53,7 +53,7 @@ class RegisterUseCaseTest {
         val userRepository = FakeUserRepository()
         val useCase = RegisterUseCase(RegisterFakeAuthRepository(), userRepository)
 
-        val result = useCase(name = "", email = "joao@x.com", password = "123456")
+        val result = useCase(fullName = "", userName = "joao_silva", email = "joao@x.com", password = "123456")
 
         assertTrue(result is Result.Failure)
         assertTrue(userRepository.createdUid == null)

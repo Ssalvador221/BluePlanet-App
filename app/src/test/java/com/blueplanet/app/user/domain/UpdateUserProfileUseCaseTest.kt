@@ -9,13 +9,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private class FakeUserRepository : UserRepository {
-    var updatedName: String? = null
+    var updatedFullName: String? = null
 
-    override fun observeUser(uid: String): Flow<User> = flowOf(User(uid, "old-name", null))
-    override suspend fun createProfile(uid: String, name: String): Result<Unit> = Result.Success(Unit)
+    override fun observeUser(uid: String): Flow<User> = flowOf(User(uid, "old-name", "old-user", null))
+    override suspend fun createProfile(uid: String, fullName: String, userName: String): Result<Unit> = Result.Success(Unit)
 
-    override suspend fun updateProfile(uid: String, name: String, photoUrl: String?): Result<Unit> {
-        updatedName = name
+    override suspend fun updateProfile(uid: String, fullName: String, userName: String, photoUrl: String?): Result<Unit> {
+        updatedFullName = fullName
         return Result.Success(Unit)
     }
 }
@@ -27,10 +27,10 @@ class UpdateUserProfileUseCaseTest {
         val repository = FakeUserRepository()
         val useCase = UpdateUserProfileUseCase(repository)
 
-        val result = useCase(uid = "u1", name = "Novo Nome", photoUrl = null)
+        val result = useCase(uid = "u1", fullName = "Novo Nome", userName = "novo_nome", photoUrl = null)
 
         assertTrue(result is Result.Success)
-        assertTrue(repository.updatedName == "Novo Nome")
+        assertTrue(repository.updatedFullName == "Novo Nome")
     }
 
     @Test
@@ -38,9 +38,9 @@ class UpdateUserProfileUseCaseTest {
         val repository = FakeUserRepository()
         val useCase = UpdateUserProfileUseCase(repository)
 
-        val result = useCase(uid = "u1", name = "  ", photoUrl = null)
+        val result = useCase(uid = "u1", fullName = "  ", userName = "novo_nome", photoUrl = null)
 
         assertTrue(result is Result.Failure)
-        assertTrue(repository.updatedName == null)
+        assertTrue(repository.updatedFullName == null)
     }
 }
