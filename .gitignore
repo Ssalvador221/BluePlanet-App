@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Firebase config (per-developer, never committed)
+app/google-services.json
+
+# Local WSL-interop helper for running gradlew via the Windows-side JDK (not part of the plan)
+/run-tests.bat
